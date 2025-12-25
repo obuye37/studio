@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "gem",
+      "description": "A sparkling diamond gem.",
+      "imageUrl": "https://images.unsplash.com/photo-1631013636761-c533d81e96a4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxkaWFtb25kJTIwZ2VtfGVufDB8fHx8MTc2NjY0ODA1OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "diamond gem"
+    },
+    {
+      "id": "star",
+      "description": "A bright shining star.",
+      "imageUrl": "https://images.unsplash.com/photo-1630223926218-19a3aabdfa68?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzaGluaW5nJTIwc3RhcnxlbnwwfHx8fDE3NjY2NDgwNTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "shining star"
+    },
+    {
+      "id": "key",
+      "description": "An ornate golden key.",
+      "imageUrl": "https://images.unsplash.com/photo-1666960390180-e669a3f79336?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxnb2xkZW4lMjBrZXl8ZW58MHx8fHwxNzY2NjQ4MDU4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "golden key"
+    },
+    {
+      "id": "crown",
+      "description": "A royal crown with jewels.",
+      "imageUrl": "https://images.unsplash.com/photo-1584652186184-42ffa1b886bf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxyb3lhbCUyMGNyb3dufGVufDB8fHx8MTc2NjY0ODA1OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "royal crown"
+    },
+    {
+      "id": "potion",
+      "description": "A mysterious magic potion.",
+      "imageUrl": "https://images.unsplash.com/photo-1748466989671-07e55c0c55b6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtYWdpYyUyMHBvdGlvbnxlbnwwfHx8fDE3NjY2MTI2ODl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "magic potion"
+    },
+    {
+      "id": "amulet",
+      "description": "An ancient, powerful amulet.",
+      "imageUrl": "https://images.unsplash.com/photo-1718903540435-82dc0fb4138d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxhbmNpZW50JTIwYW11bGV0fGVufDB8fHx8MTc2NjY0ODA1OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ancient amulet"
+    },
+    {
+      "id": "hourglass",
+      "description": "A magical hourglass controlling time.",
+      "imageUrl": "https://images.unsplash.com/photo-1714424674988-9d728af58653?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYWdpYyUyMGhvdXJnbGFzc3xlbnwwfHx8fDE3NjY2NDgwNTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "magic hourglass"
+    },
+    {
+      "id": "telescope",
+      "description": "A telescope to view distant galaxies.",
+      "imageUrl": "https://images.unsplash.com/photo-1693833252237-048beb620354?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxzdGFyZ2F6aW5nJTIwdGVsZXNjb3BlfGVufDB8fHx8MTc2NjY0ODA1OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "stargazing telescope"
+    }
+  ]
 }

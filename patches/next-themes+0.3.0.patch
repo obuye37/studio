@@ -1,0 +1,185 @@
+diff --git a/node_modules/next-themes/package.json b/node_modules/next-themes/package.json
+index 5a33503..934e62a 100644
+--- a/node_modules/next-themes/package.json
++++ b/node_modules/next-themes/package.json
+@@ -37,7 +37,7 @@
+   "peerDependencies": {
+-    "react": "^16.8 || ^17 || ^18",
+-    "react-dom": "^16.8 || ^17 || ^18"
++    "react": "^16.8 || ^17 || ^18 || ^19",
++    "react-dom": "^16.8 || ^17 || ^18 || ^19"
+   },
+   "dependencies": {},
+   "devDependencies": {
+diff --git a/node_modules/next-themes/dist/index.js b/node_modules/next-themes/dist/index.js
+index 9b78e3c..141c2c3 100644
+--- a/node_modules/next-themes/dist/index.js
++++ b/node_modules/next-themes/dist/index.js
+@@ -1,10 +1,11 @@
+ 'use client';
+ "use strict";
+ var __create = Object.create;
+ var __defProp = Object.defineProperty;
+ var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+ var __getOwnPropNames = Object.getOwnPropertyNames;
+ var __getProtoOf = Object.getPrototypeOf;
+ var __hasOwnProp = Object.prototype.hasOwnProperty;
+ var __export = (target, all) => {
+   for (var name in all)
+     __defProp(target, name, { get: all[name], enumerable: true });
+@@ -36,15 +37,15 @@
+   'use-sync-external-store/with-selector'
+ ]);
+ 
+ // src/index.tsx
+-var import_react2 = require("react");
++var import_react2 = __toESM(require("react"));
+ var import_use_sync_external_store = require("use-sync-external-store/with-selector");
+ var import_jsx_runtime = require("react/jsx-runtime");
+ const ThemeProvider = (props) => {
+   const {
+     forcedTheme,
+     disableTransitionOnChange = false,
+     enableSystem = true,
+-    enableColorScheme = true,
+     storageKey = "theme",
+     themes = ["light", "dark"],
+     defaultTheme = enableSystem ? "system" : "light",
+@@ -62,11 +63,11 @@
+   } = props;
+   const [theme, setThemeState] = (0, import_react2.useState)(() => getTheme(storageKey, defaultTheme));
+   const [resolvedTheme, setResolvedTheme] = (0, import_react2.useState)(() => getTheme(storageKey));
+   const attrs = !forcedTheme ? [attribute] : [];
+   const applyTheme = (0, import_react2.useCallback)(
+     (theme2) => {
+-      let resolved = theme2;
+       if (!resolved)
+         return;
++      let resolved = theme2;
+       if (theme2 === "system" && enableSystem) {
+         resolved = getSystemTheme();
+       }
+@@ -118,17 +119,16 @@
+           document.documentElement.style.colorScheme = resolved;
+         }
+       };
+       if (!forcedTheme) {
+-        enableColorScheme && update();
+         if (disableTransitionOnChange) {
+           update();
+         } else {
+           run(update);
+         }
+       }
+     },
+-    [forcedTheme, attribute, value, disableTransitionOnChange, enableColorScheme]
++    [forcedTheme, attribute, value, disableTransitionOnChange]
+   );
+   const setTheme = (0, import_react2.useCallback)(
+     (theme2) => {
+       setThemeState(theme2);
+@@ -204,13 +204,14 @@
+     throw new Error("useTheme must be used within a ThemeProvider.");
+   }
+   return context;
+ };
+-var getTheme = (key, fallback) => {
++const getTheme = (key, fallback) => {
+   if (isServer)
+     return void 0;
+-  let theme;
+-  try {
+-    theme = localStorage.getItem(key) || void 0;
+-  } catch (e) {
+-  }
+-  return theme || fallback;
+ };
++let theme;
++try {
++  theme = localStorage.getItem(key) || void 0;
++} catch (e) {
++}
++return theme || fallback;
+ const disableAnimation = () => {
+   const css = document.createElement("style");
+   css.appendChild(
+diff --git a/node_modules/next-themes/dist/index.mjs b/node_modules/next-themes/dist/index.mjs
+index 99d8213..34c1be9 100644
+--- a/node_modules/next-themes/dist/index.mjs
++++ b/node_modules/next-themes/dist/index.mjs
+@@ -1,19 +1,18 @@
+ 'use client';
+-import { useState, useCallback, useEffect, createContext, useContext, useMemo } from "react";
++import { useState, useCallback, useEffect, createContext, useContext, useMemo, Fragment } from "react";
+ import { useSyncExternalStore } from "use-sync-external-store/with-selector";
+ import { jsx } from "react/jsx-runtime";
+ const ThemeProvider = (props) => {
+   const {
+     forcedTheme,
+     disableTransitionOnChange = false,
+     enableSystem = true,
+-    enableColorScheme = true,
+     storageKey = "theme",
+     themes = ["light", "dark"],
+     defaultTheme = enableSystem ? "system" : "light",
+     attribute = "class",
+     value,
+     children,
+     nonce
+   } = props;
+@@ -25,11 +24,11 @@
+   const [resolvedTheme, setResolvedTheme] = useState(() => getTheme(storageKey));
+   const attrs = !forcedTheme ? [attribute] : [];
+   const applyTheme = useCallback(
+     (theme2) => {
+-      let resolved = theme2;
+       if (!resolved)
+         return;
++      let resolved = theme2;
+       if (theme2 === "system" && enableSystem) {
+         resolved = getSystemTheme();
+       }
+@@ -79,17 +78,16 @@
+           document.documentElement.style.colorScheme = resolved;
+         }
+       };
+       if (!forcedTheme) {
+-        enableColorScheme && update();
+         if (disableTransitionOnChange) {
+           update();
+         } else {
+           run(update);
+         }
+       }
+     },
+-    [forcedTheme, attribute, value, disableTransitionOnChange, enableColorScheme]
++    [forcedTheme, attribute, value, disableTransitionOnChange]
+   );
+   const setTheme = useCallback(
+     (theme2) => {
+       setThemeState(theme2);
+@@ -165,13 +163,14 @@
+     throw new Error("useTheme must be used within a ThemeProvider.");
+   }
+   return context;
+ };
+-var getTheme = (key, fallback) => {
++const getTheme = (key, fallback) => {
+   if (isServer)
+     return void 0;
+-  let theme;
+-  try {
+-    theme = localStorage.getItem(key) || void 0;
+-  } catch (e) {
+-  }
+-  return theme || fallback;
+ };
++let theme;
++try {
++  theme = localStorage.getItem(key) || void 0;
++} catch (e) {
++}
++return theme || fallback;
+ const disableAnimation = () => {
+   const css = document.createElement("style");
+   css.appendChild(

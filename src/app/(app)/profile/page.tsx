@@ -2,6 +2,7 @@
 
 import { Header } from '@/components/common/header';
 import { PointsDisplay } from '@/components/dashboard/points-display';
+import { ThemeToggle } from '@/components/theme-toggle';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -47,6 +48,13 @@ export default function ProfilePage() {
                 <p className="text-sm font-medium leading-none">Current Points</p>
                 <PointsDisplay className="justify-center text-2xl" />
               </div>
+            </div>
+            <div className="flex items-center justify-between rounded-md border p-4">
+              <div className='space-y-1'>
+                  <p className="text-sm font-medium leading-none">Appearance</p>
+                  <p className="text-sm text-muted-foreground">Switch between light and dark mode.</p>
+              </div>
+              <ThemeToggle />
             </div>
             <Button variant="outline" className="w-full" onClick={handleLogout}>
               <LogOut className="mr-2 h-4 w-4" />

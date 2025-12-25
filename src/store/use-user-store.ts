@@ -56,19 +56,14 @@ export const useUserStore = create<UserState>((set, get) => ({
 
     set((state) => {
       if (!state.user) return {};
-      const objectState = state.user.ownedObjects[objectId] || { revealed: 0 };
-      const totalCost = REWARD_OBJECTS.find(obj => obj.id === objectId)?.cost || 1;
-      const revealIncrement = (amount / totalCost) * 100;
-
-      const newRevealed = Math.min(100, objectState.revealed + revealIncrement);
-
+      
       return {
         user: {
           ...state.user,
           points: state.user.points - amount,
           ownedObjects: {
             ...state.user.ownedObjects,
-            [objectId]: { revealed: newRevealed },
+            [objectId]: { revealed: 100 },
           },
         },
       };

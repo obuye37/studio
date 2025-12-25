@@ -13,27 +13,25 @@ type ObjectCardProps = {
   object: RewardObject;
 };
 
-const SPEND_AMOUNT = 10;
-
 export function ObjectCard({ object }: ObjectCardProps) {
   const { user, spendPoints } = useUserStore();
   const { toast } = useToast();
   const revealProgress = user?.ownedObjects[object.id]?.revealed ?? 0;
 
   const handleSpendPoints = () => {
-    if (!user || user.points < SPEND_AMOUNT) {
+    if (!user || user.points < object.cost) {
       toast({
         variant: 'destructive',
         title: 'Not enough points',
-        description: `You need at least ${SPEND_AMOUNT} points to contribute.`,
+        description: `You need ${object.cost} points to reveal this.`,
       });
       return;
     }
-    const success = spendPoints(object.id, SPEND_AMOUNT);
+    const success = spendPoints(object.id, object.cost);
     if (success) {
       toast({
-        title: 'Points Spent!',
-        description: `You spent ${SPEND_AMOUNT} points on revealing the ${object.name}.`,
+        title: 'Item Revealed!',
+        description: `You spent ${object.cost} points on revealing the ${object.name}.`,
       });
     }
   };
@@ -89,15 +87,15 @@ export function ObjectCard({ object }: ObjectCardProps) {
       <CardFooter>
         <Button
           onClick={handleSpendPoints}
-          disabled={isRevealed || !user || user.points < SPEND_AMOUNT}
+          disabled={isRevealed || !user || user.points < object.cost}
           className="w-full bg-accent text-accent-foreground hover:bg-accent/90"
         >
           {isRevealed ? (
-            'Fully Revealed!'
+            'Owned'
           ) : (
             <>
               <Plus className="mr-2 h-4 w-4" />
-              Spend {SPEND_AMOUNT} Points
+              Reveal for {object.cost} Points
             </>
           )}
         </Button>

@@ -9,6 +9,7 @@ import { useUserStore } from '@/store/use-user-store';
 import { LogOut } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { ThemeToggle } from '@/components/theme-toggle';
 
 export default function ProfilePage() {
   const { user, logout } = useUserStore();
@@ -48,6 +49,13 @@ export default function ProfilePage() {
                 <PointsDisplay className="justify-center text-2xl" />
               </div>
             </div>
+             <div className="flex items-center justify-between rounded-md border p-4">
+               <div className="space-y-1">
+                 <p className="text-sm font-medium leading-none">Appearance</p>
+                 <p className="text-xs text-muted-foreground">Switch between light and dark mode.</p>
+               </div>
+               <ThemeToggle />
+             </div>
             <Button variant="outline" className="w-full" onClick={handleLogout}>
               <LogOut className="mr-2 h-4 w-4" />
               Sign Out

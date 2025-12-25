@@ -1,5 +1,6 @@
 'use client';
 
+import * as React from 'react';
 import { useUserStore } from '@/store/use-user-store';
 import { Coins } from 'lucide-react';
 import { cn } from '@/lib/utils';

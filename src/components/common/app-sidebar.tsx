@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { BarChart, Coins, Gift, Home, LogOut, User as UserIcon } from 'lucide-react';
+import { BarChart, Coins, Gift, Home, LogOut, User as UserIcon, Archive } from 'lucide-react';
 
 import { AppLogo } from '@/components/common/app-logo';
 import { PointsDisplay } from '@/components/dashboard/points-display';
@@ -22,6 +22,7 @@ import { Button } from '../ui/button';
 const navItems = [
   { href: '/dashboard', icon: Home, label: 'Dashboard' },
   { href: '/rewards', icon: Gift, label: 'Rewards' },
+  { href: '/collection', icon: Archive, label: 'Collection' },
   { href: '/profile', icon: UserIcon, label: 'Profile' },
 ];
 
@@ -45,15 +46,15 @@ export function AppSidebar() {
         <SidebarMenu>
           {navItems.map((item) => (
             <SidebarMenuItem key={item.href}>
-              <Link href={item.href}>
-                <SidebarMenuButton
-                  isActive={pathname === item.href}
-                  tooltip={{ children: item.label, side: 'right' }}
-                >
-                  <item.icon />
-                  <span>{item.label}</span>
-                </SidebarMenuButton>
-              </Link>
+                <Link href={item.href} className="w-full">
+                  <SidebarMenuButton
+                    isActive={pathname === item.href}
+                    tooltip={{ children: item.label, side: 'right' }}
+                  >
+                    <item.icon />
+                    <span>{item.label}</span>
+                  </SidebarMenuButton>
+                </Link>
             </SidebarMenuItem>
           ))}
         </SidebarMenu>

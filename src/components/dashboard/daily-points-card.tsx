@@ -10,7 +10,7 @@ import { useUserStore } from '@/store/use-user-store';
 import { useToast } from '@/hooks/use-toast';
 
 const DAILY_POINTS = 100;
-const LAST_CLAIMED_KEY = 'daily_delights_last_claimed';
+const LAST_CLAIMED_KEY = 'zilla_network_last_claimed';
 
 export function DailyPointsCard() {
   const { addPoints } = useUserStore();

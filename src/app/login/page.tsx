@@ -36,7 +36,7 @@ export default function LoginPage() {
     login(values.email);
     toast({
       title: 'Login Successful',
-      description: 'Welcome back to Daily Delights!',
+      description: 'Welcome back to Zilla Network!',
     });
     router.push('/dashboard');
   }

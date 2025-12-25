@@ -4,7 +4,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
-  title: 'Daily Delights',
+  title: 'Zilla Network',
   description: 'Collect points and reveal delightful objects every day!',
 };
 

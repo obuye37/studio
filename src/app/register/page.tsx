@@ -49,7 +49,7 @@ export default function RegisterPage() {
   return (
     <AuthFormWrapper
       title="Create an Account"
-      description="Start your journey of daily delights today!"
+      description="Start your journey on the Zilla Network today!"
     >
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
